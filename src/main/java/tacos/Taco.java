@@ -1,5 +1,6 @@
 package tacos;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -36,4 +37,13 @@ public class Taco {
     this.ingredients.add(ingredient);
   }
 
+  public BigDecimal getPrice() {
+    BigDecimal totalPrice = BigDecimal.ZERO;
+    for (Ingredient ingredient : ingredients) {
+        if (ingredient.getPrice() != null) {
+            totalPrice = totalPrice.add(ingredient.getPrice());
+        }
+    }
+    return totalPrice;
+  }
 }
